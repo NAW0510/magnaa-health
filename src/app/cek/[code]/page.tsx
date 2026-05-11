@@ -27,7 +27,7 @@ export default async function CekPage({ params }: Props) {
   const product = await getProduct(batchCode);
 
   return (
-    <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+    <main className="flex-1 flex flex-col items-center justify-start px-4 py-12">
       <div className="w-full max-w-md">
         {/* Back */}
         <Link
@@ -38,7 +38,10 @@ export default async function CekPage({ params }: Props) {
         </Link>
 
         {product ? (
-          <ProductCard product={product} />
+          <>
+            <ProductCard product={product} />
+            <ScheduleCard />
+          </>
         ) : (
           <NotFoundCard code={batchCode} />
         )}
@@ -108,16 +111,6 @@ function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      {/* Usage tip */}
-      <div className="bg-green-50 border-t border-green-100 px-6 py-4">
-        <p className="text-xs text-green-700 font-medium mb-1">
-          Aturan Pakai Maagna
-        </p>
-        <p className="text-xs text-green-600">
-          2 pcs sebelum makan, 2× sehari (pagi & malam). Simpan pada suhu
-          ruang (±27°C) dalam kemasan tertutup.
-        </p>
-      </div>
     </div>
   );
 }
@@ -143,6 +136,95 @@ function InfoRow({
       >
         {value}
       </p>
+    </div>
+  );
+}
+
+const SCHEDULE = [
+  {
+    time: "06.30 – 07.00",
+    label: "Pagi",
+    desc: "Sebelum sarapan",
+    icon: "🌅",
+    bg: "bg-amber-50",
+    border: "border-amber-200",
+    text: "text-amber-700",
+  },
+  {
+    time: "18.30 – 19.00",
+    label: "Malam",
+    desc: "Sebelum makan malam",
+    icon: "🌙",
+    bg: "bg-indigo-50",
+    border: "border-indigo-200",
+    text: "text-indigo-700",
+  },
+];
+
+function ScheduleCard() {
+  return (
+    <div className="mt-4 bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+      {/* Header */}
+      <div className="px-6 py-4 border-b border-gray-100">
+        <h2 className="font-bold text-gray-800">Jadwal Konsumsi</h2>
+        <p className="text-xs text-gray-500 mt-0.5">
+          Konsumsi rutin untuk hasil optimal menjaga kesehatan lambung
+        </p>
+      </div>
+
+      {/* Schedule slots */}
+      <div className="px-6 py-4 space-y-3">
+        {SCHEDULE.map((slot) => (
+          <div
+            key={slot.label}
+            className={`flex items-center gap-4 rounded-xl border ${slot.border} ${slot.bg} px-4 py-3`}
+          >
+            <span className="text-2xl">{slot.icon}</span>
+            <div className="flex-1">
+              <p className={`font-semibold text-sm ${slot.text}`}>
+                {slot.label} · {slot.time}
+              </p>
+              <p className="text-xs text-gray-500">{slot.desc}</p>
+            </div>
+            <div className="text-right shrink-0">
+              <p className={`font-bold text-lg ${slot.text}`}>2</p>
+              <p className="text-xs text-gray-400">pcs</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Dosage summary */}
+      <div className="px-6 pb-4 grid grid-cols-3 gap-3">
+        {[
+          { label: "Per konsumsi", value: "2 pcs" },
+          { label: "Per hari", value: "4 pcs" },
+          { label: "1 kemasan", value: "±2,5 hari" },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="bg-green-50 rounded-xl p-3 text-center border border-green-100"
+          >
+            <p className="font-bold text-green-700 text-sm">{item.value}</p>
+            <p className="text-xs text-gray-500 mt-0.5">{item.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Tips */}
+      <div className="bg-gray-50 border-t border-gray-100 px-6 py-4 space-y-2">
+        <p className="text-xs font-semibold text-gray-700">Tips Penyimpanan</p>
+        {[
+          "🌡️ Simpan pada suhu ruang (±27°C)",
+          "🔒 Tutup kemasan rapat setelah dibuka",
+          "☀️ Hindari paparan sinar matahari langsung",
+          "💧 Jauhkan dari tempat lembap",
+        ].map((tip) => (
+          <p key={tip} className="text-xs text-gray-500">
+            {tip}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }
